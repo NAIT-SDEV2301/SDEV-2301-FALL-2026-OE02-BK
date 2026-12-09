@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MauiAppforDemo"
+             xmlns:components="clr-namespace:MauiAppforDemo.Components"
+             x:Class="MauiAppforDemo.MainPage">
+
+    <BlazorWebView x:Name="blazorWebView" HostPage="wwwroot/index.html">
+        <BlazorWebView.RootComponents>
+            <RootComponent Selector="#app" ComponentType="{x:Type components:Routes}" />
+        </BlazorWebView.RootComponents>
+    </BlazorWebView>
+
+</ContentPage>
+c:\drive_d\nait\2026\fall 2026\sdev2301\sdev2301_fall2026_git_bk\sdev-2301-fall-2026-oe02-bk\day_34\solnmauiappfordemo\mauiappfordemo\mainpage.xaml.cs
+c:\drive_d\nait\2026\fall 2026\sdev2301\sdev2301_fall2026_git_bk\sdev-2301-fall-2026-oe02-bk\day_34\solnmauiappfordemo\mauiappfordemo\mainpage.xaml

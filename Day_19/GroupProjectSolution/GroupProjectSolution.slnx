@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GroupProjectSystem/GroupProjectSystem.csproj" />
+  <Project Path="GroupProjectWebApp/GroupProjectWebApp.csproj" />
+</Solution>

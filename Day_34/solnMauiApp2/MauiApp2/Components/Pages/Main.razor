@@ -1,0 +1,20 @@
+﻿@namespace MauiApp2
+
+<h3>Welcome to SDEV2301</h3>
+
+<p>This is my Blazor Hybrid application.</p>
+
+<button @onclick="ShowMessage">
+    Click Me
+</button>
+
+<p>@message</p>
+
+@code {
+    private string message = "";
+
+    private void ShowMessage()
+    {
+        message = "Hello from Blazor!";
+    }
+}

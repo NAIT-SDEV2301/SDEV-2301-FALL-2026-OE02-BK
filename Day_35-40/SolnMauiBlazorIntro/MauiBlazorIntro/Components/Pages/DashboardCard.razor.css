@@ -1,0 +1,12 @@
+/* CSS for DashboardCard component */
+.dashboard-card {
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: .75rem;
+    background: white;
+}
+
+    .dashboard-card h3 {
+        margin-top: 0;
+    }

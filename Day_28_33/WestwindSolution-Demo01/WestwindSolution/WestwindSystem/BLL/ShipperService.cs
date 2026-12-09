@@ -57,6 +57,8 @@ namespace WestwindSystem.BLL
 
                 ValidateShipper(newShipper);
 
+                //await context.Shippers.AddAsync(newShipper);
+
                 await context.Shippers.AddAsync(newShipper);
                 await context.SaveChangesAsync();
 

@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MauiBlazorIntro"
+             xmlns:components="clr-namespace:MauiBlazorIntro.Components"
+             x:Class="MauiBlazorIntro.MainPage">
+
+    <Grid RowDefinitions="Auto,*">
+        <HorizontalStackLayout
+            Grid.Row="0"
+            Padding="12"
+            Spacing="12">
+            <Label
+                Text="SDEV2301 Hybrid App"
+                FontAttributes="Bold"
+                VerticalOptions="Center" />
+
+            <Button
+                Text="Native Action"
+                Clicked="OnNativeActionClicked"
+                />
+        </HorizontalStackLayout>
+
+        <BlazorWebView
+            Grid.Row="1"
+            x:Name="blazorWebView" HostPage="wwwroot/index.html">
+
+            <BlazorWebView.RootComponents>
+                <RootComponent Selector="#app" ComponentType="{x:Type components:Routes}" />
+            </BlazorWebView.RootComponents>
+
+        </BlazorWebView>
+    </Grid>
+
+
+</ContentPage>
