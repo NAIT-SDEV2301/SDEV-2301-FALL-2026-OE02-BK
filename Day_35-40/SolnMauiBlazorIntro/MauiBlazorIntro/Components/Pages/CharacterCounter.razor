@@ -1,0 +1,33 @@
+﻿@page "/character-counter"
+
+<PageTitle>Character Counter</PageTitle>
+
+<h1>Character Counter</h1>
+
+<textarea class="form-control"
+          rows="6"
+          @bind="_message"
+          @bind:event="oninput">
+</textarea>
+
+<p class="mt-2">
+    Character count: @_message.Length
+</p>
+<p>
+    Remaining: @RemainingCharacters
+</p>
+
+@if (RemainingCharacters < 30)
+{
+    <div class="alert alert-warning">
+        You are approaching the suggested limit.
+    </div>
+}
+
+@code {
+    private string _message = string.Empty;
+    private const int MaxCharacters = 200;
+
+private int RemainingCharacters =>
+    MaxCharacters - _message.Length;
+}

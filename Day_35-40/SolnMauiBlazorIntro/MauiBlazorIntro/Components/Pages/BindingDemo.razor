@@ -11,7 +11,8 @@
 
 <input id="name"
        class="form-control"
-       @bind="_name" />
+       @bind="_name"
+       @bind:event="oninput" />
 
 <p class="mt-3">
     Hello @_name
