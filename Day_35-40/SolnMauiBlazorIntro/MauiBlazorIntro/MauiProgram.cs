@@ -1,5 +1,5 @@
 ﻿using MauiBlazorIntro.Services;
-using MauiBlazorIntro.Services.MauiBlazorIntro.Services;
+//using MauiBlazorIntro.Services;
 using Microsoft.Extensions.Logging;
 
 namespace MauiBlazorIntro
