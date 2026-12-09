@@ -1,5 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
-using MauiBlazorIntro.Services;
+﻿using MauiBlazorIntro.Services;
+using MauiBlazorIntro.Services.MauiBlazorIntro.Services;
+using Microsoft.Extensions.Logging;
 
 namespace MauiBlazorIntro
 {
@@ -18,6 +19,7 @@ namespace MauiBlazorIntro
             builder.Services.AddMauiBlazorWebView();
             builder.Services.AddSingleton
     <IProductService, MockProductService>();
+            builder.Services.AddSingleton<DeviceService>();
 
 #if DEBUG
             builder.Services.AddBlazorWebViewDeveloperTools();

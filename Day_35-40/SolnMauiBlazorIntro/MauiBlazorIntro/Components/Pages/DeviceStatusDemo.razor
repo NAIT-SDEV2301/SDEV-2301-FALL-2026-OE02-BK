@@ -1,0 +1,118 @@
+﻿@page "/device-status"
+@using MauiBlazorIntro.Models
+@using MauiBlazorIntro.Services
+@inject DeviceService DeviceService
+
+<PageTitle>Device Status</PageTitle>
+
+<h1>Device Status</h1>
+
+@if (_status is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <div class="row g-3">
+
+        <div class="col-12 col-md-6">
+            <div class="card p-3 h-100">
+                <h2>Device</h2>
+
+                <p>
+                    <strong>Manufacturer:</strong>
+                    @_status.Manufacturer
+                </p>
+
+                <p>
+                    <strong>Model:</strong>
+                    @_status.Model
+                </p>
+
+                <p>
+                    <strong>Platform:</strong>
+                    @_status.Platform
+                </p>
+
+                <p>
+                    <strong>OS:</strong>
+                    @_status.OsVersion
+                </p>
+
+                <p>
+                    <strong>Device Type:</strong>
+                    @_status.DeviceType
+                </p>
+
+                <p>
+                    <strong>Idiom:</strong>
+                    @_status.Idiom
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <div class="card p-3 h-100">
+                <h2>Battery</h2>
+
+                @if (_status.BatteryPercent is null)
+                {
+                    <p>Battery level unavailable.</p>
+                }
+                else
+                {
+                    <p>
+                        <strong>Level:</strong>
+                        @_status.BatteryPercent%
+                    </p>
+                }
+
+                <p>
+                    <strong>State:</strong>
+                    @_status.BatteryState
+                </p>
+
+                <p>
+                    <strong>Power Source:</strong>
+                    @_status.PowerSource
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card p-3">
+                <h2>Connectivity</h2>
+
+                <p>
+                    <strong>Network Access:</strong>
+                    @_status.NetworkAccess
+                </p>
+
+                <p>
+                    <strong>Connection Profiles:</strong>
+                    @_status.ConnectionProfiles
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="btn btn-primary mt-3"
+            @onclick="Refresh">
+        Refresh Device Status
+    </button>
+}
+
+@code {
+    private DeviceStatus? _status;
+
+    protected override void OnInitialized()
+    {
+        Refresh();
+    }
+
+    private void Refresh()
+    {
+        _status = DeviceService.GetStatus();
+    }
+}
