@@ -1,0 +1,51 @@
+﻿@page "/products"
+@using MauiBlazorIntro.Models
+@using MauiBlazorIntro.Services
+@inject IProductService ProductService
+@inject NavigationManager Navigation
+
+<PageTitle>Products</PageTitle>
+
+<h1>Products</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var product in _products)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Category</td>
+                <td>@product.Price.ToString("C")</td>
+                <td>
+                    <button class="btn btn-primary btn-sm"
+                            @onclick="() => ViewProduct(product.Id)">
+                        View
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private IReadOnlyList<Product> _products = [];
+
+    protected override void OnInitialized()
+    {
+        _products = ProductService.GetProducts();
+    }
+
+    private void ViewProduct(int id)
+    {
+        Navigation.NavigateTo($"/products/{id}");
+    }
+}

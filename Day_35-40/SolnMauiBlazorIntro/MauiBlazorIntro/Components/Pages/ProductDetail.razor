@@ -1,0 +1,51 @@
+﻿@page "/products/{Id:int}"
+@using MauiBlazorIntro.Models
+@using MauiBlazorIntro.Services
+@inject IProductService ProductService
+
+<PageTitle>Product Details</PageTitle>
+
+<h1>Product Details</h1>
+
+@if (_product is null)
+{
+    <div class="alert alert-warning">
+        Product not found.
+    </div>
+}
+else
+{
+    <div class="card p-3">
+        <h2>@_product.Name</h2>
+
+        <p>
+            <strong>Category:</strong>
+            @_product.Category
+        </p>
+
+        <p>
+            <strong>Price:</strong>
+            @_product.Price.ToString("C")
+        </p>
+
+        <p>@_product.Description</p>
+
+        <NavLink class="btn btn-secondary"
+                 href="products">
+            Back to Products
+        </NavLink>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Product? _product;
+
+    protected override void OnParametersSet()
+    {
+        _product =
+            ProductService.GetProductById(Id);
+    }
+}
